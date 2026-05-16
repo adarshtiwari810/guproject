@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block main %}
+<div class="inner-banner inner-bg1">
+    <div class="container">
+        <div class="inner-title">
+            <h3>Student list</h3>
+        </div>
+    </div>
+</div>
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Students List</h2>
+
+    <div class="row">
+        {% for student in students %}
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm">
+
+                <img
+  src="{{ student.image.url }}"
+  class="card-img-top"
+  alt="Student Image"
+  height="300px"
+  style="object-fit: cover; object-position: top center;"
+>
+
+                <div class="card-body">
+                    <h5 class="card-title">{{ student.name }}</h5>
+                    <p class="card-text">
+                        <strong>Course:</strong> {{ student.course }} <br>
+                        <strong>Email:</strong> {{ student.email }}
+                    </p>
+
+                    <a href="{{student.id }}" class="btn btn-primary w-100">
+                        View Full Details
+                    </a>
+                </div>
+
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-center">No students found.</p>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

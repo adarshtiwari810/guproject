@@ -1,0 +1,290 @@
+{% extends 'base.html' %}
+  {% block main%}
+{% if messages %}
+{% for i in messages %}
+  <script>alert("{{i}}")</script>
+{% endfor %}
+{% endif  %}
+        <!-- Banner Area Two -->
+        <div class="banner-area-two banner-bg-2">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-7">
+                        <div class="banner-content-two">
+                            <span style="font-size:40px ">Welcome To zarpo</span>
+                            <h1>BUILD YOUR SKILLs</h1>
+                            <h3 style="color:white ">Advance your career by learning in-demand skills in Programming, DevOps, Cybersecurity, AI Engineering, and English for Developers.</h3>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="banner-img-2">
+                    <img class="img-medicine" src="static/assets/img/just_banner.png" height="500px" >
+            </div>
+        </div>
+        <!-- Banner Area Two End  -->
+
+        <!-- Banner Bottom Two -->
+        <div class="banner-bottom-two pb-70">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 col-sm-6">
+                        <div class="banner-bottom-item">
+                            <i class="fa-regular fa-handshake"></i>
+                            <h3>Employer Partner</h3>
+                            <p> Access job opportunities from our 600+ employer partners.</p>
+                            <div class="circle"></div>
+                            <div class="line"></div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-sm-6">
+                        <div class="banner-bottom-item">
+                            <i class="fa-solid fa-users"></i>
+                            <h3>Student Community</h3>
+                            <p>Exchange job opportunities with our extensive 20K+ Scaler student community.</p>
+                            <div class="circle"></div>
+                            <div class="line"></div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-sm-6 offset-lg-0 offset-sm-3">
+                        <div class="banner-bottom-item">
+                            <i class="fa-solid fa-user-tie"></i>
+                            <h3>Experienced Experts</h3>
+                            <p>Optimize your resume & LinkedIn profile with our experienced experts.</p>
+                            <div class="circle"></div>
+                            <div class="line"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Banner Bottom End -->
+
+        <!-- About Area -->
+        <div class="about-area pb-70">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="about-right-img">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Brand Area -->
+      <div class="brand-area brand-bg2">
+            <div class="container">
+                <div class="brand-slider owl-carousel owl-theme">
+                    <div class="brand-item">
+                        <img src="static/assets/img/python.png" alt="Images">
+                    </div>
+                    <div class="brand-item">
+                        <img src="static/assets/img/js.png" alt="Images">
+                    </div>
+                    <div class="brand-item">
+                        <img src="static/assets/img/java1.png" alt="Images">
+                    </div>
+                    <div class="brand-item">
+                        <img src="static/assets/img/c++.png" alt="Images">
+                    </div>
+                    <div class="brand-item">
+                        <img src="static/assets/img/go.png" alt="Images">
+                    </div>
+                    <div class="brand-item">
+                        <img src="static/assets/img/ruby.png" alt="Images">
+                    </div>
+                    <div class="brand-item">
+                        <img src="static/assets/img/rust.png" alt="Images">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Brand Area End -->
+
+        <!-- Product Area -->
+        <div class="product-area pt-100 pb-70">
+            <div class="container">
+                <div class="section-title text-center">
+                    <h2>Visit Our Courses</h2>
+                    <div class="section-icon">
+                        <div class="icon">
+                            <i class="flaticon-dna"></i>
+                        </div>
+                    </div>
+                </div>
+         <div class="row pt-45">
+    {% for product in alldata|slice:":4" %}
+    <div class="col-lg-3 col-sm-6 my-5">
+        <div class="product-card">
+            <div class="product-img">
+                <a href="details/{{product.id}}"><img src="/media/{{product.image}}" alt="Images"></a>
+                <div class="product-add">
+                    <ul>
+                        <li><a href="details/{{product.id}}"><i class="flaticon-view"></i></a></li>
+                        <li><a href=""><i class="flaticon-testing"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="content">
+                <h4>{{product.cat_id.name}}</h4>
+                <h3>{{product.name}} </h3>
+                <h6>{{ product.detail|truncatewords:10 }}</h6>
+                <span><b>Rs. {{ product.price}}</b></span>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+            </div>
+
+            <div class="product-shape">
+                <img src="static/assets/img/product/product-shape.png" alt="Images">
+            </div>
+        </div>
+ <div class="product-area pt-100 pb-70">
+            <div class="container">
+                <div class="section-title text-center">
+                    <h2>Visit Our Certification Courses</h2>
+                    <div class="section-icon">
+                        <div class="icon">
+                            <i class="flaticon-dna"></i>
+                        </div>
+                    </div>
+                </div>
+         <div class="row pt-45">
+    {% for product in alldata|slice:":8" %}
+              {% if product.cat_id.name == "Certification" %}
+    <div class="col-lg-3 col-sm-6 my-5">
+        <div class="product-card">
+            <div class="product-img">
+                <a href="details/{{product.id}}"><img src="/media/{{product.image}}" alt="Images"></a>
+                <div class="product-add">
+                    <ul>
+                        <li><a href="details/{{product.id}}"><i class="flaticon-view"></i></a></li>
+                        <li><a href=""><i class="flaticon-testing"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="content">
+                <h4>{{product.cat_id.name}}</h4>
+                <h3>{{product.name}} </h3>
+                <h6>{{ product.detail|truncatewords:10 }}</h6>
+                <span><b>Rs. {{ product.price}}</b></span>
+            </div>
+        </div>
+    </div>
+              {% endif %}
+    {% endfor %}
+</div>
+            </div>
+
+            <div class="product-shape">
+                <img src="static/assets/img/product/product-shape.png" alt="Images">
+            </div>
+        </div>
+        <!-- Product Area End -->
+
+        <!-- Case Study Area -->
+     <div class="why-choose-us-section">
+    <div class="container">
+         <div class="section-title text-center">
+            <h2>Our Achievements</h2>
+            <div class="section-icon">
+                <div class="icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+            </div>
+        </div>
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number">46 Million+</div>
+                    <div class="stat-text">Registered users as of Oct 31, 2024</div>
+                </div>
+            </div>
+
+            <div class="stat-item">
+                <div class="stat-icon">
+                    <i class="fas fa-shopping-basket"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number">66 Million+</div>
+                    <div class="stat-text">Orders on PharmEasy till date</div>
+                </div>
+            </div>
+
+            <div class="stat-item">
+                <div class="stat-icon">
+                    <i class="fas fa-boxes"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number">60,000+</div>
+                    <div class="stat-text">Unique items sold last 6 months</div>
+                </div>
+            </div>
+
+            <div class="stat-item">
+                <div class="stat-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number">19,000+</div>
+                    <div class="stat-text">Pin codes serviced last 3 months</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+        <!-- Case Study Area End -->
+
+        <!-- Testimonials Area -->
+        <div class="testimonials-area pt-100 pb-70">
+            <div class="container">
+                <div class="section-title text-center">
+                    <span>Testimonials</span>
+                    <h2>Thoughts of Our Customer</h2>
+                </div>
+                <div class="row pt-45">
+                    <div class="col-lg-6">
+                        <div class="testimonials-img">
+                            <img src="static/assets/img/testimonials/wall5.webp" alt="Images">
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="testimonials-slider-area">
+                            <div class="testimonials-slider owl-carousel owl-theme">
+                                <div class="testimonials-item">
+                                    <i class="flaticon-left-quote"></i>
+                                    <p>Your trusted online pharmacy – Quality medicines delivered to your doorstep with care and convenience. </p>
+
+                                </div>
+                                <div class="testimonials-item">
+                                    <i class="flaticon-left-quote"></i>
+                                    <p>Health starts here – Authentic medicines, expert advice, and swift delivery for your well-being.</p>
+
+                                </div>
+                                <div class="testimonials-item">
+                                    <i class="flaticon-left-quote"></i>
+                                    <p>Buy genuine medicines at affordable prices – Fast, secure, and hassle-free healthcare solutions for you and your family. </p>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+   {% endblock%}

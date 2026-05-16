@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+  {% block main%}
+{% if messages %}
+{% for i in messages %}
+  <script>alert("{{i}}")</script>
+{% endfor %}
+{% endif  %}
+            <div class="side-nav-responsive">
+                <div class="container">
+                    <div class="dot-menu">
+                        <div class="circle-inner">
+                            <div class="circle circle-one"></div>
+                            <div class="circle circle-two"></div>
+                            <div class="circle circle-three"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="container">
+                        <div class="side-nav-inner">
+                            <div class="side-nav justify-content-center align-items-center">
+                                <div class="side-item">
+                                    <div class="option-item">
+                                        <i class='search-btn bx bx-search'></i>
+                                        <i class='close-btn bx bx-x'></i>
+                                        <div class="search-overlay search-popup">
+                                            <div class='search-box'>
+                                                <form class="search-form">
+                                                    <input class="search-input" name="search" placeholder="Search" type="text">
+    
+                                                    <button class="search-button" type="submit">
+                                                        <i class="bx bx-search"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="option-item">
+                                        <div class="add-cart-btn">
+                                            <a href="#" class="cart-btn-icon">
+                                                <i class='bx bx-shopping-bag'></i>
+                                                <span>0</span>
+                                            </a>
+                                        </div>	
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End Navbar Area -->
+
+        <!-- Inner Banner -->
+        <div class="inner-banner inner-bg13">
+            <div class="container">
+                <div class="inner-title">
+                    <h3>Cart</h3>
+                    <ul>
+                        <li>
+                            <a href="index.html">Home</a>
+                        </li>
+                        <li>Cart</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="inner-banner-shape">
+                <div class="shape1">
+                    <img src="static/assets/img/inner-banner/inner-banner-shape1.png" alt="Images">
+                </div>
+                <div class="shape2">
+                    <img src="static/assets/img/inner-banner/inner-banner-shape2.png" alt="Images">
+                </div>
+            </div>
+        </div>
+        <!-- Inner Banner End -->
+
+        <!-- Start Cart Area -->
+			<section class="cart-wraps-area ptb-100">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-12 col-md-12">
+						<form method="post" action="placeorder">{% csrf_token %}
+							<div class="cart-wraps">
+								<div class="cart-table table-responsive">
+									<table class="table table-bordered">
+										<thead>
+											<tr>
+												<th scope="col">Product</th>
+												<th scope="col">Name</th>
+												<th scope="col">Unit Price</th>
+<!--												<th scope="col">Quantity</th>-->
+												<th scope="col">Total</th>
+											</tr>
+										</thead>
+
+										<tbody class="text-dark">
+                                        {% for data in allcartdata %}
+                                        <tr>
+                                            <td class="product-thumbnail">
+                                                <img src="{{data.product_id.image.url}}" height="100px" width="100px"
+                                                     alt="=Product Image">
+                                            </td>
+
+
+                                            <td class="product-name">
+                                               <a> {{data.product_id.name}}</a>
+                                            </td>
+
+                                            <td class="product-price">
+                                                <span class="unit-amount">Rs. {{data.product_id.price}}</span>
+                                            </td>
+
+<!--                                            <td class="product-quantity">-->
+<!--                                                <div class="input-counter">-->
+<!--														<span class="minus-btn">-->
+<!--															<a href="decrease/{{data.id}}" class='bx bx-minus/'>-</a>-->
+<!--														</span>-->
+<!--                                                    <input type="text" value="{{data.quantity}}">-->
+<!--                                                    <span class="plus-btn">-->
+<!--															<a href="increase/{{data.id}}" class='bx bx-plus/'>+</a>-->
+<!--														</span>-->
+<!--                                                </div>-->
+<!--                                            </td>-->
+
+                                            <td class="product-subtotal">
+                                                <span class="subtotal-amount">Rs.{{data.totalamount}}</span>
+
+                                                <a href="remove/{{data.id}}" class="remove">
+                                                    <i class='bx bx-x-circle'></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+
+                                        <tr>
+                                            <td align="left"><h2>Cart Total:</h2></td>
+                                            <td colspan="1" align="right"><strong><h4>RS. {{total}}</h4></strong>  </td>
+
+                                        </tr></tbody>
+									</table>
+								</div>
+                            </div>
+	<br><div class="row">
+								<div class="col-lg-6">
+                                    <form action="placeorder" method="post" >{% csrf_token %}
+                                        <div class="mb-3">
+                        <input type="hidden" name="total" value="{{total}}">
+                        <label for="deliveyAddess" class="form-label border-secondary">Delivery Address</label>
+                        <textarea class="form-control border-secondary" id="deliveyAddess" name="address" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="quantity" class="form-label">Phone Number</label>
+                        <input type="tel" class="form-control border-secondary" id="quantity" name="phone" min="1" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="paymentMode" class="form-label">Payment Mode</label><br>
+                        <select class="form-control border-secondary" id="paymentMode" name="paymode" required>
+                            <option value="offline">Cash on delivery</option>
+                            <option value="online">Online Payment</option>
+                        </select>
+                    </div><br><br>
+                    <button type="submit" class="btn btn-primary">Place Order</button>
+                </form>
+								</div>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- End Cart Area -->
+
+        <!-- Footer Area -->
+        {% endblock%}
